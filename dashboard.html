@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+      color: #f9fafb;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 2.4rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #a5b4fc;
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.85rem;
+    }
+    .avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #14b8a6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+    .logout-btn {
+      margin-left: 0.75rem;
+      border: none;
+      background: transparent;
+      color: #fda4af;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    main {
+      max-width: 960px;
+      margin: 2.3rem auto;
+      padding: 0 1.4rem 3rem;
+    }
+    .hero-card {
+      background: rgba(15, 23, 42, 0.93);
+      border-radius: 20px;
+      padding: 1.9rem 1.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 26px 60px rgba(0,0,0,0.6);
+    }
+    .hero-title {
+      font-size: 1.6rem;
+      margin: 0 0 0.3rem;
+    }
+    .hero-sub {
+      margin: 0 0 1.4rem;
+      font-size: 0.95rem;
+      color: #9ca3af;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.2rem;
+    }
+    .tile {
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 65%);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(30, 64, 175, 0.45);
+      font-size: 0.9rem;
+    }
+    .tile h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.95rem;
+      color: #bfdbfe;
+    }
+    .muted {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(37, 99, 235, 0.19);
+      border-radius: 999px;
+      padding: 0.17rem 0.55rem;
+      font-size: 0.7rem;
+      color: #bfdbfe;
+      margin-top: 0.2rem;
+    }
+    .warning {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">My Supabase App</div>
+    <div class="user-chip">
+      <div class="avatar" id="user-avatar">U</div>
+      <div>
+        <div id="user-name">User</div>
+        <div style="font-size:0.75rem; color:#9ca3af;" id="user-email"></div>
+      </div>
+      <button class="logout-btn" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-card">
+      <h2 class="hero-title">Dashboard</h2>
+      <p class="hero-sub">
+        This page is protected. You can only see it after a successful login.
+      </p>
+
+      <div class="grid">
+        <div class="tile">
+          <h3>Your profile</h3>
+          <p class="muted">
+            Name and email are loaded from the <code>users</code> table via login.
+          </p>
+          <div class="pill">Table: users</div>
+        </div>
+
+        <div class="tile">
+          <h3>Next steps</h3>
+          <p class="muted">
+            You can add more queries here, like listing all users or user activity,
+            using <code>supabaseClient.from("users")...</code>
+          </p>
+        </div>
+
+        <div class="tile">
+          <h3>Security note</h3>
+          <p class="muted">
+            Right now passwords are stored as plain text. In a real project,
+            use hashing or Supabase Auth to secure credentials.
+          </p>
+        </div>
+      </div>
+
+      <p class="warning" id="warning"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
